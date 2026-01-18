@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://bu12hlncauf6m"]
+
+[ext_resource type="Texture2D" uid="uid://85ju703ecvw3" path="res://assets/bubble chat.png" id="1_k2wub"]
+[ext_resource type="FontFile" uid="uid://bk4pkms0288xt" path="res://assets/Minecraft.ttf" id="2_trxsc"]
+
+[node name="Bubblechat" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_k2wub")
+
+[node name="Label" type="Label" parent="."]
+texture_filter = 1
+offset_left = -81.0
+offset_top = -25.0
+offset_right = 80.0
+offset_bottom = 1.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_trxsc")
+theme_override_font_sizes/font_size = 8
+text = "Ini adalah placeholder untuk bubble chat dengan 2 baris kalimat maksimal"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

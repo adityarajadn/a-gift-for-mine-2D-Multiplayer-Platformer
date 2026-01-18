@@ -1,0 +1,147 @@
+[gd_scene load_steps=7 format=3 uid="uid://dexh4xs1qlm4r"]
+
+[ext_resource type="Texture2D" uid="uid://d3f5ro0v44s76" path="res://assets/sprite sheet 2.png" id="1_by8j4"]
+[ext_resource type="Script" uid="uid://c1jnjuvbn2jmn" path="res://scripts/lever.gd" id="1_dlqxk"]
+
+[sub_resource type="Animation" id="Animation_by8j4"]
+resource_name = "interacted"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("stick:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, -7.6293945e-06)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("stick:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.85002804, -2.7008808]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("main:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("main:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_dlqxk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("stick:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, -7.6293945e-06)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("stick:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.85002804]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("main:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("main:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ht7rn"]
+_data = {
+&"RESET": SubResource("Animation_dlqxk"),
+&"interacted": SubResource("Animation_by8j4")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_by8j4"]
+size = Vector2(100, 370)
+
+[node name="lever" type="Node2D"]
+script = ExtResource("1_dlqxk")
+
+[node name="body" type="Node2D" parent="."]
+
+[node name="stick" type="Sprite2D" parent="body"]
+position = Vector2(4, -7.6293945e-06)
+rotation = -0.85002804
+texture = ExtResource("1_by8j4")
+offset = Vector2(1, -56)
+region_enabled = true
+region_rect = Rect2(1648, 962, 40, 137)
+
+[node name="main" type="Sprite2D" parent="body"]
+texture = ExtResource("1_by8j4")
+region_enabled = true
+region_rect = Rect2(1536, 930, 76, 215)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="body"]
+libraries = {
+&"": SubResource("AnimationLibrary_ht7rn")
+}
+
+[node name="check_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="check_area"]
+position = Vector2(-16, 0)
+shape = SubResource("RectangleShape2D_by8j4")
+
+[connection signal="body_entered" from="check_area" to="." method="_on_check_area_body_entered"]
+[connection signal="body_exited" from="check_area" to="." method="_on_check_area_body_exited"]

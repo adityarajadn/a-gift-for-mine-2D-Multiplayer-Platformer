@@ -1,0 +1,85 @@
+[gd_scene load_steps=10 format=3 uid="uid://b8v5tiqeiq3o4"]
+
+[ext_resource type="PackedScene" uid="uid://c0ctn0qe2pdba" path="res://scenes/player.tscn" id="1_h0hot"]
+[ext_resource type="PackedScene" uid="uid://q2tc4vbwdn51" path="res://scenes/player_2.tscn" id="2_4lw2e"]
+[ext_resource type="PackedScene" uid="uid://c86tn7deto04w" path="res://scenes/platforms/platform_test.tscn" id="2_yluh8"]
+[ext_resource type="PackedScene" uid="uid://dexh4xs1qlm4r" path="res://scenes/interactable/lever.tscn" id="3_jp5fc"]
+[ext_resource type="PackedScene" uid="uid://cnfmqjmohareu" path="res://scenes/interactable/rat.tscn" id="3_ycf23"]
+[ext_resource type="PackedScene" uid="uid://dowkfyowxwj0d" path="res://scenes/interactable/vent.tscn" id="4_4ptlp"]
+[ext_resource type="PackedScene" uid="uid://crscd8o06uorr" path="res://scenes/objects/cheese.tscn" id="6_uh3ll"]
+[ext_resource type="PackedScene" uid="uid://duxpynr7e5e2e" path="res://scenes/objects/head.tscn" id="8_bqmi1"]
+[ext_resource type="PackedScene" uid="uid://devbjllvypmwa" path="res://scenes/boss_cat.tscn" id="9_8883n"]
+
+[node name="level_test" type="Node2D"]
+
+[node name="Rat" parent="." instance=ExtResource("3_ycf23")]
+position = Vector2(1169, 628)
+scale = Vector2(0.87999755, 0.87999755)
+
+[node name="player2" parent="." instance=ExtResource("2_4lw2e")]
+position = Vector2(705, 480)
+scale = Vector2(0.44, 0.44)
+
+[node name="player" parent="." instance=ExtResource("1_h0hot")]
+position = Vector2(381, 393)
+scale = Vector2(0.44, 0.44)
+
+[node name="Camera2D" type="Camera2D" parent="player"]
+position = Vector2(679.5455, -268.18176)
+scale = Vector2(2.2727273, 2.2727273)
+zoom = Vector2(0.62, 0.62)
+
+[node name="Levers" type="Node" parent="."]
+
+[node name="lever" parent="Levers" node_paths=PackedStringArray("labelUI") instance=ExtResource("3_jp5fc")]
+position = Vector2(911.99994, 459.99997)
+scale = Vector2(0.44, 0.44)
+labelUI = NodePath("Label")
+
+[node name="Label" type="Label" parent="Levers/lever"]
+offset_left = -236.36345
+offset_top = -188.63628
+offset_right = 35.454544
+offset_bottom = -126.99986
+theme_override_font_sizes/font_size = 32
+text = "Press E to Pull"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Platforms" type="Node" parent="."]
+
+[node name="platform_test" parent="Platforms" instance=ExtResource("2_yluh8")]
+position = Vector2(245, 627)
+
+[node name="platform_test2" parent="Platforms" instance=ExtResource("2_yluh8")]
+position = Vector2(740, 627)
+
+[node name="platform_test3" parent="Platforms" instance=ExtResource("2_yluh8")]
+position = Vector2(1239, 627)
+
+[node name="platform_test4" parent="Platforms" instance=ExtResource("2_yluh8")]
+position = Vector2(1735, 627)
+
+[node name="Vents" type="Node" parent="."]
+
+[node name="Vent" parent="Vents" instance=ExtResource("4_4ptlp")]
+position = Vector2(570, 569)
+
+[node name="Objects" type="Node" parent="."]
+
+[node name="Cheese" parent="Objects" instance=ExtResource("6_uh3ll")]
+position = Vector2(180, 533)
+scale = Vector2(0.5532232, 0.5532232)
+
+[node name="Head" parent="Objects" instance=ExtResource("8_bqmi1")]
+position = Vector2(61.99997, 563)
+scale = Vector2(0.36, 0.36)
+
+[node name="Boss Cat" parent="." instance=ExtResource("9_8883n")]
+position = Vector2(1886, 443)
+
+[connection signal="interact" from="player" to="Rat" method="_on_player_interact"]
+[connection signal="interact" from="player" to="player2" method="_on_player_interact"]
+[connection signal="interact" from="player" to="Levers/lever" method="_on_player_interact"]
+[connection signal="openVent" from="Levers/lever" to="Vents/Vent" method="_on_lever_open_vent"]

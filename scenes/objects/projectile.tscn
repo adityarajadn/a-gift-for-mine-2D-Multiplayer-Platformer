@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://chapg7go6f1qj"]
+
+[ext_resource type="Texture2D" uid="uid://co8xe0xm10llm" path="res://assets/projectile.png" id="1_2xy74"]
+[ext_resource type="Script" uid="uid://4c4genqps67v" path="res://scripts/projectile.gd" id="1_m72dh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2xy74"]
+size = Vector2(11, 4)
+
+[node name="projectile" type="Node2D"]
+scale = Vector2(3.200001, 3.200001)
+script = ExtResource("1_m72dh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.165, 0.165)
+texture = ExtResource("1_2xy74")
+
+[node name="StaticBody2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_2xy74")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 4.0
+
+[connection signal="body_entered" from="StaticBody2D" to="." method="_on_static_body_2d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

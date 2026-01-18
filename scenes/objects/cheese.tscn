@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://crscd8o06uorr"]
+
+[ext_resource type="Texture2D" uid="uid://d3f5ro0v44s76" path="res://assets/sprite sheet 2.png" id="1_3gdgc"]
+[ext_resource type="Script" uid="uid://4gh6rn01fuc3" path="res://scripts/cheese.gd" id="1_wmrna"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wmrna"]
+radius = 69.02898
+
+[node name="Cheese" type="Node2D" groups=["collectible"]]
+script = ExtResource("1_wmrna")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_3gdgc")
+region_enabled = true
+region_rect = Rect2(654, 228, 149, 77)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_wmrna")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
